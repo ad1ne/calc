@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Калькулятор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>Калькулятор</h1>
+        <div class="mode-switch">
+          <button class="mode-btn is-active" data-mode="calc" id="tab-calc" type="button">Счёт</button>
+          <button class="mode-btn" data-mode="graph" id="tab-graph" type="button">График</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="device calc-panel" id="calculator">
+          <div class="display">
+            <p class="expression" id="expression">0</p>
+            <p class="result" id="result">0</p>
+          </div>
+
+          <div class="toggles">
+            <button class="chip is-active" id="angle-toggle" type="button">DEG</button>
+            <button class="chip" id="memory-clear" type="button">MC</button>
+            <button class="chip" id="memory-recall" type="button">MR</button>
+            <button class="chip" id="memory-add" type="button">M+</button>
+          </div>
+
+          <div class="keys" id="keys">
+            <button class="key fn" data-insert="sin(">sin</button>
+            <button class="key fn" data-insert="cos(">cos</button>
+            <button class="key fn" data-insert="tan(">tan</button>
+            <button class="key fn" data-insert="pi">π</button>
+            <button class="key fn" data-insert="e">e</button>
+
+            <button class="key fn" data-insert="ln(">ln</button>
+            <button class="key fn" data-insert="log(">log</button>
+            <button class="key fn" data-insert="sqrt(">√</button>
+            <button class="key fn" data-insert="^">xʸ</button>
+            <button class="key fn" data-action="percent">%</button>
+
+            <button class="key fn" data-insert="(">(</button>
+            <button class="key fn" data-insert=")">)</button>
+            <button class="key danger" data-action="clear">C</button>
+            <button class="key fn" data-action="backspace">⌫</button>
+            <button class="key op" data-insert="/">÷</button>
+
+            <button class="key num" data-insert="7">7</button>
+            <button class="key num" data-insert="8">8</button>
+            <button class="key num" data-insert="9">9</button>
+            <button class="key op" data-insert="*">×</button>
+            <button class="key op" data-insert="-">−</button>
+
+            <button class="key num" data-insert="4">4</button>
+            <button class="key num" data-insert="5">5</button>
+            <button class="key num" data-insert="6">6</button>
+            <button class="key op" data-insert="+">+</button>
+            <button class="key fn" data-action="sign">±</button>
+
+            <button class="key num" data-insert="1">1</button>
+            <button class="key num" data-insert="2">2</button>
+            <button class="key num" data-insert="3">3</button>
+            <button class="key num" data-insert="0">0</button>
+            <button class="key num" data-insert=".">.</button>
+
+            <button class="key eq wide" data-action="equals">=</button>
+          </div>
+        </section>
+
+        <section class="sheet graph-panel" id="graph">
+          <div class="graph-toolbar">
+            <label class="graph-label" for="graph-input">y =</label>
+            <input
+              id="graph-input"
+              class="graph-input"
+              type="text"
+              value="sin(x)"
+              spellcheck="false"
+              autocomplete="off"
+            />
+            <button class="plot-btn" id="plot-btn" type="button">Построить</button>
+          </div>
+          <p class="graph-hint">Можно писать sin(x), x^2, 1/x, sqrt(x). Углы в радианах.</p>
+          <div class="graph-stage">
+            <canvas id="graph-canvas" width="720" height="480"></canvas>
+          </div>
+          <div class="graph-meta">
+            <span id="graph-range">x: −10 … 10</span>
+            <div class="graph-zoom">
+              <button class="chip" id="zoom-out" type="button">−</button>
+              <button class="chip" id="zoom-in" type="button">+</button>
+              <button class="chip" id="zoom-reset" type="button">Сброс</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sheet history-panel">
+          <div class="history-head">
+            <h2>История</h2>
+            <button class="chip" id="history-clear" type="button">Очистить</button>
+          </div>
+          <ol class="history-list" id="history-list">
+            <li class="history-empty">Пока пусто</li>
+          </ol>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
